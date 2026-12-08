@@ -1,0 +1,30 @@
+// Мягкая пастельная цветовая палитра
+$bg-body: #faf8f5;          // Тёплый молочный фон страницы
+$bg-card: #ffffff;          // Чистый белый для карточек и секций
+$bg-soft: #f2efe9;          // Мягкий бежевый фон для вложенных блоков
+$bg-aside: #eef4f0;         // Нежный шалфейный для блока советов/куратора
+
+$color-primary: #6b8e78;    // Мягкий шалфейно-зелёный (основной)
+$color-primary-dark: #557461;
+$color-accent: #d98a6c;     // Мягкий персиково-терракотовый (акцент и кнопка помощи)
+$color-accent-dark: #c27456;
+
+$color-text: #3b3a38;       // Мягкий графитовый текст (вместо резкого чёрного)
+$color-text-muted: #73706b; // Приглушённый серо-коричневый
+$color-border: #e3dfd7;     // Деликатная рамка
+
+$color-done: #dcebe1;       // Нежно-мятный для статуса "Полный курс"
+$color-pending: #faebd7;    // Нежно-кремовый для статуса "Первичная вакцинация"
+
+// Типографика
+$font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-size: 16px;
+$line-height: 1.6;
+
+// Размеры и отступы
+$max-width: 880px;
+$gap-sm: 8px;
+$gap-md: 16px;
+$gap-lg: 24px;
+$radius: 10px;
+$transition: 0.25s ease;

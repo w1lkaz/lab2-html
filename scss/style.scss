@@ -1,0 +1,542 @@
+@use 'variables' as *;
+
+// Базовый сброс стилей
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+// Страница
+.page {
+    font-family: $font-main;
+    font-size: $font-size;
+    line-height: $line-height;
+    color: $color-text;
+    background-color: $bg-body;
+
+    &__header {
+        margin-bottom: $gap-lg;
+    }
+
+    &__main {
+        max-width: $max-width;
+        margin: 0 auto $gap-lg;
+        padding: 0 $gap-md;
+    }
+
+    &__footer {
+        margin-top: $gap-lg;
+    }
+
+    // Вариант 11: кнопка пожертвования фиксирована у правого края экрана
+    &__donate-btn {
+        position: fixed;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 100;
+    }
+}
+
+// Фиксированная кнопка пожертвования
+.donate-btn {
+    display: inline-block;
+    padding: 12px 18px;
+    background-color: $color-accent;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: $radius 0 0 $radius;
+    box-shadow: 0 4px 12px rgba(59, 58, 56, 0.12);
+    transition: background-color $transition, padding-right $transition;
+
+    &:hover {
+        background-color: $color-accent-dark;
+        padding-right: 24px;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-text;
+        outline-offset: 2px;
+    }
+}
+
+// Шапка
+.header {
+    background-color: $color-primary;
+    color: #ffffff;
+    padding: $gap-lg 0;
+
+    &__container {
+        max-width: $max-width;
+        margin: 0 auto;
+        padding: 0 $gap-md;
+    }
+
+    &__title {
+        margin: 0 0 $gap-md;
+        font-size: 26px;
+        font-weight: 600;
+    }
+}
+
+// Навигация (без flex и grid)
+.nav {
+    &__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        display: inline-block;
+        margin-right: $gap-sm;
+        margin-bottom: $gap-sm;
+    }
+
+    &__link {
+        display: inline-block;
+        padding: 6px 14px;
+        color: #ffffff;
+        text-decoration: none;
+        background-color: rgba(255, 255, 255, 0.16);
+        border-radius: 6px;
+        transition: background-color $transition;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.28);
+        }
+
+        &:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        &_active {
+            background-color: $bg-card;
+            color: $color-primary-dark;
+            font-weight: 600;
+        }
+    }
+}
+
+// Основная область
+.main {
+    &__section {
+        margin-bottom: $gap-lg;
+    }
+
+    &__profile {
+        margin-bottom: $gap-lg;
+    }
+
+    &__aside {
+        margin-top: $gap-lg;
+    }
+}
+
+// Секция-карточка
+.section {
+    background-color: $bg-card;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    padding: $gap-lg;
+
+    &__title {
+        margin: 0 0 $gap-md;
+        font-size: 22px;
+        color: $color-primary-dark;
+    }
+
+    &__subtitle {
+        margin: 0 0 $gap-sm;
+        font-size: 18px;
+        color: $color-primary-dark;
+    }
+
+    &__text {
+        margin: 0 0 $gap-md;
+    }
+
+    &__card {
+        margin-bottom: $gap-md;
+    }
+
+    &__category {
+        margin-top: $gap-lg;
+    }
+
+    &__table {
+        margin-top: $gap-sm;
+    }
+}
+
+// Информационная карточка на главной
+.info-card {
+    background-color: $bg-soft;
+    border-left: 4px solid $color-primary;
+    padding: $gap-md;
+    border-radius: 0 8px 8px 0;
+
+    &__title {
+        margin: 0 0 4px;
+        font-size: 17px;
+    }
+
+    &__text {
+        margin: 0;
+        color: $color-text-muted;
+    }
+}
+
+// Список навигации на главной
+.nav-guide {
+    margin: 0;
+    padding-left: 20px;
+
+    &__item {
+        margin-bottom: $gap-sm;
+    }
+
+    &__link {
+        color: $color-primary-dark;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color $transition;
+
+        &:hover {
+            color: $color-accent-dark;
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-primary;
+        }
+    }
+}
+
+// Категория в каталоге
+.category {
+    &__title {
+        margin: 0 0 $gap-md;
+        font-size: 19px;
+        color: $color-text;
+        border-bottom: 1px solid $color-border;
+        padding-bottom: 6px;
+    }
+
+    &__card {
+        margin-bottom: $gap-md;
+    }
+}
+
+// Карточка питомца (Вариант 11: диагональная лента "Дома" с position: absolute)
+.pet-card {
+    position: relative;
+    overflow: hidden;
+    background-color: $bg-soft;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    padding: $gap-md;
+    transition: transform $transition, box-shadow $transition;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(59, 58, 56, 0.08);
+    }
+
+    &__title {
+        margin: 0 0 6px;
+        font-size: 18px;
+        color: $color-primary-dark;
+    }
+
+    &__text {
+        margin: 0 0 $gap-md;
+    }
+
+    // Диагональная лента в правом верхнем углу
+    &__ribbon {
+        position: absolute;
+        top: 14px;
+        right: -32px;
+        width: 120px;
+        padding: 3px 0;
+        background-color: $color-primary;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        letter-spacing: 0.5px;
+        transform: rotate(45deg);
+    }
+
+    &_adopted {
+        background-color: #f5f3ef;
+    }
+}
+
+// Детальная страница питомца
+.pet-profile {
+    background-color: $bg-card;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    padding: $gap-lg;
+
+    &__title {
+        margin: 0 0 $gap-md;
+        font-size: 24px;
+        color: $color-primary-dark;
+    }
+
+    &__figure {
+        display: inline-block;
+        margin: 0 0 $gap-md;
+        padding: $gap-sm;
+        background-color: $bg-soft;
+        border: 1px solid $color-border;
+        border-radius: 8px;
+
+        &_gallery {
+            margin-right: $gap-md;
+        }
+    }
+
+    &__image {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    &__caption {
+        margin-top: 6px;
+        font-size: 14px;
+        color: $color-text-muted;
+    }
+
+    &__section {
+        margin-top: $gap-md;
+    }
+}
+
+// Кнопки
+.button {
+    display: inline-block;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color $transition, border-color $transition;
+
+    &_primary {
+        background-color: $color-primary;
+        color: #ffffff;
+
+        &:hover {
+            background-color: $color-primary-dark;
+        }
+    }
+
+    &_secondary {
+        background-color: $bg-card;
+        color: $color-text;
+        border-color: $color-border;
+
+        &:hover {
+            background-color: $bg-soft;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-accent;
+        outline-offset: 2px;
+    }
+}
+
+// Таблицы
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    &__caption {
+        margin-bottom: $gap-sm;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    &__th,
+    &__td {
+        border: 1px solid $color-border;
+        padding: 10px 12px;
+        text-align: left;
+    }
+
+    &__th {
+        background-color: $color-primary;
+        color: #ffffff;
+        font-weight: 600;
+
+        &_row {
+            background-color: $bg-soft;
+            color: $color-text;
+        }
+    }
+
+    &__td_footer {
+        background-color: $bg-soft;
+        font-weight: 600;
+    }
+}
+
+// Выделение статуса прививок
+.highlight {
+    padding: 2px 6px;
+    border-radius: 4px;
+
+    &_done {
+        background-color: $color-done;
+    }
+
+    &_pending {
+        background-color: $color-pending;
+    }
+}
+
+// Форма анкеты
+.form {
+    &__fieldset {
+        border: 1px solid $color-border;
+        border-radius: 8px;
+        padding: $gap-md;
+        margin: 0 0 $gap-md;
+    }
+
+    &__legend {
+        padding: 0 $gap-sm;
+        font-weight: 600;
+        color: $color-primary-dark;
+    }
+
+    &__row {
+        margin: 0 0 $gap-md;
+    }
+
+    &__label {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    &__option-label {
+        cursor: pointer;
+    }
+
+    &__input,
+    &__select,
+    &__textarea {
+        width: 100%;
+        max-width: 440px;
+        padding: 8px 10px;
+        font-family: inherit;
+        font-size: 15px;
+        color: $color-text;
+        border: 1px solid $color-border;
+        border-radius: 6px;
+        background-color: $bg-card;
+        transition: border-color $transition, box-shadow $transition;
+
+        &:hover {
+            border-color: $color-primary;
+        }
+
+        &:focus-visible {
+            outline: none;
+            border-color: $color-primary;
+            box-shadow: 0 0 0 3px rgba(107, 142, 120, 0.2);
+        }
+    }
+
+    &__buttons {
+        margin: $gap-md 0 0;
+    }
+
+    &__button {
+        margin-right: $gap-sm;
+    }
+}
+
+// Боковой блок (aside)
+.aside {
+    background-color: $bg-aside;
+    border: 1px solid #d5e2da;
+    border-radius: $radius;
+    padding: $gap-md;
+
+    &__title {
+        margin: 0 0 6px;
+        font-size: 18px;
+        color: $color-primary-dark;
+    }
+
+    &__text {
+        margin: 0 0 6px;
+    }
+
+    &__contacts {
+        font-style: normal;
+    }
+
+    &__link {
+        color: $color-primary-dark;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// Подвал
+.footer {
+    background-color: $bg-soft;
+    border-top: 1px solid $color-border;
+    color: $color-text-muted;
+    padding: $gap-lg 0;
+
+    &__container {
+        max-width: $max-width;
+        margin: 0 auto;
+        padding: 0 $gap-md;
+    }
+
+    &__copyright {
+        margin: 0 0 6px;
+    }
+
+    &__contacts {
+        font-style: normal;
+        font-size: 14px;
+    }
+
+    &__link {
+        color: $color-primary-dark;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
